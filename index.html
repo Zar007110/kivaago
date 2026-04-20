@@ -1,0 +1,2090 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kivaago - Tours & Travel</title>
+    <meta
+      name="description"
+      content="Explore the world with Kivaago through premium group trips, curated experiences, and a high-converting booking flow."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --blue-900: #0e2f88;
+        --blue-800: #1f4dc8;
+        --blue-700: #3c6fff;
+        --yellow-500: #ffc813;
+        --yellow-400: #ffd84f;
+        --whatsapp: #25d366;
+        --whatsapp-dark: #159947;
+        --surface: #f4f7fc;
+        --surface-2: #ffffff;
+        --text: #15316b;
+        --muted: #65779f;
+        --line: rgba(21, 49, 107, 0.12);
+        --shadow: 0 24px 60px rgba(20, 48, 120, 0.12);
+        --radius-xl: 30px;
+        --radius-lg: 24px;
+        --radius-md: 18px;
+        --radius-sm: 14px;
+        --max-width: 1180px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Manrope", sans-serif;
+        color: var(--text);
+        background:
+          radial-gradient(circle at top right, rgba(255, 200, 19, 0.16), transparent 18%),
+          radial-gradient(circle at top left, rgba(60, 111, 255, 0.14), transparent 22%),
+          linear-gradient(180deg, #f8faff 0%, #f1f5fc 100%);
+        overflow-x: hidden;
+      }
+
+      img,
+      video {
+        display: block;
+        width: 100%;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      button,
+      input,
+      select {
+        font: inherit;
+      }
+
+      .container {
+        width: min(var(--max-width), calc(100% - 1rem));
+        margin: 0 auto;
+      }
+
+      .topbar {
+        background: var(--yellow-500);
+        color: var(--blue-900);
+        text-align: center;
+        font-size: 0.84rem;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        padding: 0.85rem 1rem;
+      }
+
+      .navbar {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        background: rgba(14, 47, 136, 0.96);
+        backdrop-filter: blur(14px);
+        box-shadow: 0 14px 32px rgba(15, 40, 112, 0.14);
+      }
+
+      .nav-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        min-height: 78px;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.8rem;
+        color: #fff;
+      }
+
+      .brand-mark {
+        width: 2.7rem;
+        height: 2.7rem;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background: linear-gradient(135deg, var(--yellow-500), var(--yellow-400));
+        color: var(--blue-900);
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-weight: 800;
+      }
+
+      .brand-copy {
+        display: grid;
+      }
+
+      .brand-copy strong {
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 1.08rem;
+      }
+
+      .brand-copy small {
+        color: rgba(255, 255, 255, 0.78);
+      }
+
+      .nav-links,
+      .nav-actions {
+        display: flex;
+        align-items: center;
+        gap: 1.15rem;
+      }
+
+      .nav-links a {
+        color: rgba(255, 255, 255, 0.82);
+        font-weight: 600;
+      }
+
+      .nav-links a:hover {
+        color: #fff;
+      }
+
+      .btn,
+      .icon-btn,
+      .carousel-arrow {
+        border: 0;
+        cursor: pointer;
+        transition:
+          transform 180ms ease,
+          box-shadow 180ms ease,
+          background 180ms ease;
+      }
+
+      .btn:hover,
+      .icon-btn:hover,
+      .carousel-arrow:hover {
+        transform: translateY(-2px);
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.55rem;
+        min-height: 48px;
+        padding: 0.9rem 1.3rem;
+        border-radius: 999px;
+        font-weight: 800;
+        text-align: center;
+      }
+
+      .btn-primary {
+        background: linear-gradient(135deg, var(--blue-700), var(--blue-800));
+        color: #fff;
+        box-shadow: 0 14px 34px rgba(31, 77, 200, 0.28);
+      }
+
+      .btn-secondary {
+        background: #fff;
+        color: var(--blue-900);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+      }
+
+      .btn-outline {
+        background: rgba(255, 255, 255, 0.1);
+        color: #fff;
+        border: 1px solid rgba(255, 255, 255, 0.22);
+      }
+
+      .icon-btn,
+      .carousel-arrow {
+        width: 46px;
+        height: 46px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.14);
+        color: #fff;
+      }
+
+      .nav-toggle {
+        display: none;
+      }
+
+      .hero {
+        position: relative;
+        overflow: hidden;
+        background: var(--blue-900);
+      }
+
+      .hero-carousel {
+        position: relative;
+        min-height: min(86vh, 760px);
+      }
+
+      .hero-slide {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 600ms ease;
+      }
+
+      .hero-slide.active {
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .hero-slide img {
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .hero-slide::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          linear-gradient(180deg, rgba(10, 33, 98, 0.24), rgba(10, 33, 98, 0.82)),
+          linear-gradient(90deg, rgba(14, 47, 136, 0.82), rgba(14, 47, 136, 0.18));
+      }
+
+      .hero-content {
+        position: relative;
+        z-index: 1;
+        min-height: min(86vh, 760px);
+        display: grid;
+        align-content: center;
+        gap: 1.5rem;
+        padding: 3rem 0 4rem;
+      }
+
+      .hero-copy {
+        max-width: 720px;
+      }
+
+      .hero-copy > * {
+        min-width: 0;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.6rem 0.9rem;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.12);
+        color: #fff2b3;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        font-size: 0.82rem;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .hero h1 {
+        margin: 1rem 0 0.85rem;
+        color: #fff;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: clamp(2.5rem, 6vw, 5rem);
+        line-height: 1;
+      }
+
+      .hero p {
+        margin: 0;
+        color: rgba(255, 255, 255, 0.86);
+        font-size: clamp(1rem, 1.8vw, 1.18rem);
+        line-height: 1.7;
+      }
+
+      .hero-actions,
+      .hero-controls,
+      .section-head,
+      .trip-actions,
+      .offer-bar,
+      .contact-actions,
+      .modal-actions,
+      .footer-bottom {
+        display: flex;
+        align-items: center;
+        gap: 0.9rem;
+      }
+
+      .hero-actions {
+        margin-top: 1rem;
+        flex-wrap: wrap;
+      }
+
+      .hero-search {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 1rem;
+        margin-top: 1rem;
+        padding: 1rem;
+        background: rgba(255, 255, 255, 0.12);
+        border-radius: var(--radius-xl);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        backdrop-filter: blur(14px);
+        box-shadow: var(--shadow);
+      }
+
+      .hero-actions .btn,
+      .nav-actions .btn,
+      .trip-actions .btn,
+      .contact-actions .btn,
+      .modal-actions .btn {
+        min-width: 0;
+      }
+
+      .field {
+        display: grid;
+        gap: 0.5rem;
+      }
+
+      .field span {
+        color: rgba(255, 255, 255, 0.84);
+        font-size: 0.88rem;
+        font-weight: 700;
+      }
+
+      .field input,
+      .field select,
+      .modal-form input,
+      .modal-form select,
+      .contact-form input,
+      .contact-form select,
+      .contact-form textarea {
+        width: 100%;
+        min-width: 0;
+        padding: 0.95rem 1rem;
+        border-radius: var(--radius-sm);
+        border: 1px solid rgba(21, 49, 107, 0.12);
+        background: rgba(255, 255, 255, 0.96);
+        color: var(--blue-900);
+        outline: none;
+      }
+
+      .hero-controls {
+        position: absolute;
+        left: 50%;
+        bottom: 1.4rem;
+        z-index: 2;
+        transform: translateX(-50%);
+        justify-content: center;
+        width: min(var(--max-width), calc(100% - 1rem));
+      }
+
+      .hero-dots {
+        display: flex;
+        gap: 0.55rem;
+      }
+
+      .hero-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 999px;
+        border: 0;
+        background: rgba(255, 255, 255, 0.36);
+        cursor: pointer;
+      }
+
+      .hero-dot.active {
+        width: 34px;
+        background: var(--yellow-500);
+      }
+
+      main section {
+        padding: 4.8rem 0 0;
+      }
+
+      .section-head {
+        justify-content: space-between;
+        margin-bottom: 1.4rem;
+      }
+
+      .section-head h2,
+      .video-copy h2,
+      .offer-copy h2,
+      .contact-copy h2,
+      .footer-brandline {
+        margin: 0.65rem 0 0;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: clamp(2rem, 4vw, 3rem);
+      }
+
+      .section-head p,
+      .video-copy p,
+      .offer-copy p,
+      .contact-copy p,
+      .footer-copy,
+      .review-card span,
+      .blog-card p {
+        color: var(--muted);
+      }
+
+      .reels-track {
+        display: grid;
+        grid-auto-flow: column;
+        grid-auto-columns: minmax(280px, 1fr);
+        gap: 1rem;
+        overflow-x: auto;
+        scroll-snap-type: x proximity;
+        scrollbar-width: none;
+        padding-bottom: 0.2rem;
+      }
+
+      .reels-track::-webkit-scrollbar {
+        display: none;
+      }
+
+      .carousel-shell {
+        position: relative;
+      }
+
+      .carousel-viewport {
+        overflow: hidden;
+        touch-action: pan-y;
+      }
+
+      .trip-track,
+      .testimonial-track,
+      .reviews-track {
+        display: flex;
+        gap: 1rem;
+        transition: transform 420ms ease;
+        will-change: transform;
+      }
+
+      .trip-card,
+      .offer-card,
+      .testimonial-card,
+      .review-card,
+      .reel-card,
+      .blog-card,
+      .contact-card,
+      .contact-form {
+        border-radius: var(--radius-xl);
+        background: var(--surface-2);
+        border: 1px solid var(--line);
+        box-shadow: var(--shadow);
+        transition:
+          transform 220ms ease,
+          box-shadow 220ms ease,
+          border-color 220ms ease;
+      }
+
+      .trip-card:hover,
+      .testimonial-card:hover,
+      .review-card:hover,
+      .blog-card:hover,
+      .contact-card:hover,
+      .contact-form:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 28px 64px rgba(20, 48, 120, 0.16);
+        border-color: rgba(31, 77, 200, 0.18);
+      }
+
+      .trip-card {
+        overflow: hidden;
+        flex: 0 0 calc((100% - 3rem) / 4);
+      }
+
+      .trip-image {
+        position: relative;
+        aspect-ratio: 5 / 4;
+        overflow: hidden;
+        background: linear-gradient(135deg, #dfe9ff, #f5f8ff);
+      }
+
+      .trip-image img,
+      .blog-card img,
+      .reel-card img {
+        height: 100%;
+        object-fit: cover;
+        transition: transform 280ms ease;
+      }
+
+      .trip-card:hover .trip-image img,
+      .blog-card:hover img,
+      .reel-card:hover img {
+        transform: scale(1.05);
+      }
+
+      .badge {
+        position: absolute;
+        top: 1rem;
+        left: 1rem;
+        z-index: 1;
+        padding: 0.5rem 0.8rem;
+        border-radius: 999px;
+        font-size: 0.78rem;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+
+      .badge-limited {
+        background: rgba(255, 200, 19, 0.95);
+        color: var(--blue-900);
+      }
+
+      .badge-sold {
+        background: rgba(14, 47, 136, 0.9);
+        color: #fff;
+      }
+
+      .trip-body,
+      .testimonial-card,
+      .review-card,
+      .contact-card,
+      .contact-form,
+      .blog-copy {
+        padding: 1.25rem;
+        min-width: 0;
+      }
+
+      .trip-body h3,
+      .blog-card h3,
+      .contact-card h3,
+      .modal-panel h2 {
+        margin: 0;
+        font-family: "Plus Jakarta Sans", sans-serif;
+      }
+
+      .trip-body h3 {
+        font-size: 1.2rem;
+        line-height: 1.25;
+      }
+
+      .trip-meta {
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+        margin: 0.75rem 0 1rem;
+        color: var(--muted);
+        flex-wrap: wrap;
+      }
+
+      .trip-actions {
+        flex-wrap: wrap;
+      }
+
+      .trip-actions .btn {
+        flex: 1 1 170px;
+      }
+
+      .media-card {
+        position: relative;
+        overflow: hidden;
+        height: clamp(260px, 42vw, 400px);
+        border-radius: var(--radius-xl);
+        box-shadow: var(--shadow);
+      }
+
+      .media-card img {
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .media-card::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, rgba(14, 47, 136, 0.08), rgba(14, 47, 136, 0.64));
+      }
+
+      .video-copy {
+        position: absolute;
+        left: 1.3rem;
+        right: 1.3rem;
+        bottom: 1.3rem;
+        z-index: 1;
+        color: #fff;
+        max-width: 560px;
+      }
+
+      .play-btn {
+        width: 76px;
+        height: 76px;
+        border-radius: 50%;
+        border: 0;
+        background: rgba(255, 200, 19, 0.94);
+        color: var(--blue-900);
+        font-size: 1.2rem;
+        font-weight: 800;
+        box-shadow: 0 20px 40px rgba(255, 200, 19, 0.24);
+      }
+
+      .offer-card {
+        padding: 1.5rem;
+        background: linear-gradient(135deg, var(--blue-800), var(--blue-900) 60%, var(--yellow-500) 140%);
+        color: #fff;
+      }
+
+      .offer-card .eyebrow {
+        color: #fff7d0;
+      }
+
+      .offer-bar {
+        justify-content: space-between;
+        flex-wrap: wrap;
+      }
+
+      .countdown {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+      }
+
+      .countdown-box {
+        min-width: 82px;
+        padding: 0.9rem;
+        border-radius: var(--radius-md);
+        background: rgba(255, 255, 255, 0.12);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        text-align: center;
+      }
+
+      .countdown-box strong {
+        display: block;
+        font-size: 1.35rem;
+      }
+
+      .testimonial-shell {
+        position: relative;
+      }
+
+      .testimonial-track {
+        padding-bottom: 0.25rem;
+      }
+
+      .testimonial-card {
+        flex: 0 0 calc((100% - 2rem) / 3);
+      }
+
+      .testimonial-head,
+      .review-head {
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+        margin-bottom: 0.8rem;
+      }
+
+      .avatar {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        object-fit: cover;
+      }
+
+      .stars {
+        color: var(--yellow-500);
+        letter-spacing: 0.08em;
+      }
+
+      .review-card {
+        flex: 0 0 calc((100% - 2rem) / 3);
+      }
+
+      .review-card span {
+        display: block;
+        font-size: 0.9rem;
+      }
+
+      .reel-card {
+        position: relative;
+        overflow: hidden;
+        aspect-ratio: 9 / 16;
+        scroll-snap-align: start;
+      }
+
+      .reel-overlay {
+        position: absolute;
+        inset: auto 1rem 1rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.8rem;
+        padding: 0.85rem 1rem;
+        border-radius: 999px;
+        background: rgba(14, 47, 136, 0.7);
+        color: #fff;
+        width: calc(100% - 2rem);
+      }
+
+      .reel-overlay button {
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        border: 0;
+        background: var(--yellow-500);
+        color: var(--blue-900);
+        font-weight: 800;
+      }
+
+      .blog-grid,
+      .contact-grid,
+      .footer-grid {
+        display: grid;
+        gap: 1rem;
+      }
+
+      .blog-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .blog-card {
+        overflow: hidden;
+      }
+
+      .blog-card img {
+        aspect-ratio: 16 / 10;
+      }
+
+      .blog-copy a {
+        color: var(--blue-800);
+        font-weight: 800;
+      }
+
+      .contact-grid {
+        grid-template-columns: 0.92fr 1.08fr;
+      }
+
+      .contact-card {
+        background: linear-gradient(180deg, #ffffff 0%, #f6f9ff 100%);
+      }
+
+      .contact-actions,
+      .modal-actions {
+        flex-wrap: wrap;
+        margin-top: 1rem;
+      }
+
+      .contact-form {
+        display: grid;
+        gap: 1rem;
+      }
+
+      .form-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+      }
+
+      .form-group {
+        display: grid;
+        gap: 0.45rem;
+      }
+
+      .form-group label {
+        font-weight: 700;
+        color: var(--text);
+      }
+
+      .footer {
+        margin-top: 4.8rem;
+        padding: 3rem 0 1.2rem;
+        background: var(--blue-900);
+        color: #fff;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+      }
+
+      .footer a,
+      .footer p {
+        color: rgba(255, 255, 255, 0.8);
+      }
+
+      .footer-column {
+        display: grid;
+        gap: 0.7rem;
+        align-content: start;
+      }
+
+      .newsletter {
+        display: flex;
+        gap: 0.7rem;
+        flex-wrap: wrap;
+      }
+
+      .newsletter input {
+        flex: 1 1 200px;
+        min-width: 0;
+        padding: 0.95rem 1rem;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        background: rgba(255, 255, 255, 0.08);
+        color: #fff;
+      }
+
+      .footer-bottom {
+        justify-content: space-between;
+        flex-wrap: wrap;
+        margin-top: 1.4rem;
+        padding-top: 1.2rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.12);
+      }
+
+      .floating-whatsapp {
+        position: fixed;
+        right: 1rem;
+        bottom: 1rem;
+        z-index: 60;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.7rem;
+        padding: 0.95rem 1.15rem;
+        border-radius: 999px;
+        background: linear-gradient(135deg, var(--whatsapp), var(--whatsapp-dark));
+        color: #fff;
+        font-weight: 800;
+        border: 1px solid rgba(8, 120, 49, 0.18);
+        box-shadow: 0 18px 42px rgba(37, 211, 102, 0.34);
+        animation: pulse 2s infinite;
+      }
+
+      .wa-icon {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background: rgba(255, 255, 255, 0.2);
+      }
+
+      .modal {
+        position: fixed;
+        inset: 0;
+        z-index: 80;
+        display: grid;
+        place-items: center;
+        padding: 1rem;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 220ms ease, visibility 220ms ease;
+      }
+
+      .modal.open {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      .modal-backdrop {
+        position: absolute;
+        inset: 0;
+        background: rgba(12, 32, 83, 0.56);
+        backdrop-filter: blur(6px);
+      }
+
+      .modal-panel {
+        position: relative;
+        z-index: 1;
+        width: min(560px, 100%);
+        padding: 1.35rem;
+        border-radius: var(--radius-xl);
+        background: #fff;
+        box-shadow: 0 32px 80px rgba(13, 41, 107, 0.24);
+        transform: translateY(16px) scale(0.98);
+        transition: transform 220ms ease;
+        max-height: min(88vh, 760px);
+        overflow-y: auto;
+      }
+
+      .modal.open .modal-panel {
+        transform: translateY(0) scale(1);
+      }
+
+      .modal-close {
+        position: absolute;
+        top: 0.9rem;
+        right: 0.9rem;
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        border: 0;
+        background: rgba(21, 49, 107, 0.08);
+        color: var(--blue-900);
+        font-size: 1.4rem;
+        cursor: pointer;
+      }
+
+      .modal-panel p {
+        color: var(--muted);
+        margin-bottom: 0;
+      }
+
+      .modal-form {
+        display: grid;
+        gap: 0.9rem;
+        margin-top: 1rem;
+      }
+
+      .reveal {
+        opacity: 0;
+        transform: translateY(26px);
+        transition: opacity 600ms ease, transform 600ms ease;
+      }
+
+      .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      @keyframes pulse {
+        0% {
+          box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.38);
+        }
+        70% {
+          box-shadow: 0 0 0 16px rgba(37, 211, 102, 0);
+        }
+        100% {
+          box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+        }
+      }
+
+      @media (max-width: 1080px) {
+        .hero-search,
+        .blog-grid,
+        .contact-grid,
+        .footer-grid,
+        .form-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .trip-card,
+        .testimonial-card,
+        .review-card {
+          flex-basis: calc((100% - 1rem) / 2);
+        }
+      }
+
+      @media (max-width: 860px) {
+        .topbar {
+          font-size: 0.74rem;
+          line-height: 1.45;
+          padding: 0.75rem 0.9rem;
+        }
+
+        .nav-toggle {
+          display: inline-flex;
+        }
+
+        .nav-links,
+        .nav-actions {
+          display: none;
+          width: 100%;
+          flex-direction: column;
+          align-items: stretch;
+          padding-bottom: 0.9rem;
+        }
+
+        .navbar.open .nav-links,
+        .navbar.open .nav-actions {
+          display: flex;
+        }
+
+        .nav-inner {
+          flex-wrap: wrap;
+          padding: 0.75rem 0;
+          min-height: auto;
+        }
+
+        .hero-search,
+        .blog-grid,
+        .contact-grid,
+        .footer-grid,
+        .form-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .section-head,
+        .offer-bar,
+        .footer-bottom {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+
+        .hero-controls {
+          gap: 0.65rem;
+        }
+
+        .hero-actions .btn,
+        .nav-actions .btn,
+        .contact-actions .btn,
+        .modal-actions .btn,
+        .newsletter .btn {
+          width: 100%;
+        }
+      }
+
+      @media (max-width: 640px) {
+        .container {
+          width: calc(100% - 1.1rem);
+        }
+
+        body {
+          padding-bottom: 5.6rem;
+        }
+
+        .brand {
+          gap: 0.65rem;
+        }
+
+        .brand-mark {
+          width: 2.45rem;
+          height: 2.45rem;
+        }
+
+        .brand-copy strong {
+          font-size: 0.98rem;
+        }
+
+        .brand-copy small {
+          font-size: 0.76rem;
+        }
+
+        .hero-carousel,
+        .hero-content {
+          min-height: 620px;
+        }
+
+        .hero-content {
+          align-content: start;
+          padding: 2.35rem 0 5.4rem;
+          gap: 1.15rem;
+        }
+
+        .hero h1 {
+          font-size: clamp(2.1rem, 10vw, 3rem);
+        }
+
+        .hero p {
+          font-size: 0.96rem;
+          line-height: 1.6;
+        }
+
+        .hero-search {
+          gap: 0.8rem;
+          margin-top: 0.5rem;
+          padding: 0.85rem;
+          border-radius: 22px;
+        }
+
+        .hero-actions .btn,
+        .trip-actions .btn,
+        .contact-actions .btn,
+        .modal-actions .btn,
+        .newsletter .btn {
+          width: 100%;
+        }
+
+        .hero-controls {
+          width: calc(100% - 1rem);
+          bottom: 0.85rem;
+        }
+
+        .carousel-arrow,
+        .icon-btn {
+          width: 40px;
+          height: 40px;
+          flex: 0 0 40px;
+        }
+
+        .section-head {
+          gap: 0.9rem;
+          margin-bottom: 1rem;
+        }
+
+        main section {
+          padding-top: 3.8rem;
+        }
+
+        .trip-card,
+        .testimonial-card,
+        .review-card {
+          flex-basis: 100%;
+        }
+
+        .trip-body,
+        .testimonial-card,
+        .review-card,
+        .contact-card,
+        .contact-form,
+        .blog-copy {
+          padding: 1rem;
+        }
+
+        .trip-actions {
+          gap: 0.75rem;
+        }
+
+        .trip-meta {
+          gap: 0.45rem;
+        }
+
+        .media-card {
+          height: 240px;
+        }
+
+        .video-copy {
+          left: 1rem;
+          right: 1rem;
+          bottom: 1rem;
+          max-width: none;
+        }
+
+        .video-copy h2 {
+          font-size: 1.5rem;
+        }
+
+        .video-copy p {
+          font-size: 0.92rem;
+          line-height: 1.5;
+        }
+
+        .play-btn {
+          width: 60px;
+          height: 60px;
+          font-size: 1rem;
+        }
+
+        .countdown-box {
+          min-width: 70px;
+          padding: 0.75rem;
+        }
+
+        .testimonial-head,
+        .review-head {
+          align-items: flex-start;
+        }
+
+        .reels-track {
+          grid-auto-columns: 82%;
+        }
+
+        .reel-overlay {
+          inset: auto 0.8rem 0.8rem;
+          width: calc(100% - 1.6rem);
+          padding: 0.75rem 0.85rem;
+        }
+
+        .footer {
+          margin-top: 4rem;
+          padding-top: 2.4rem;
+        }
+
+        .footer-grid {
+          gap: 1.3rem;
+        }
+
+        .floating-whatsapp {
+          left: 0.75rem;
+          right: 0.75rem;
+          justify-content: center;
+          padding: 0.9rem 1rem;
+          font-size: 0.95rem;
+        }
+
+        .modal {
+          padding: 0;
+          align-items: end;
+        }
+
+        .modal-panel {
+          width: 100%;
+          max-width: none;
+          max-height: 90svh;
+          border-radius: 22px 22px 0 0;
+          padding: 1.2rem;
+        }
+
+        .modal-close {
+          top: 0.75rem;
+          right: 0.75rem;
+        }
+      }
+
+      @media (max-width: 420px) {
+        .topbar {
+          font-size: 0.7rem;
+        }
+
+        .hero-content {
+          min-height: 590px;
+          padding-top: 2rem;
+        }
+
+        .eyebrow {
+          font-size: 0.74rem;
+          padding: 0.52rem 0.75rem;
+        }
+
+        .trip-meta,
+        .footer-bottom {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+
+        .floating-whatsapp span:last-child {
+          font-size: 0.9rem;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+
+        *,
+        *::before,
+        *::after {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">Upcoming Group Trips for 2026 are live</header>
+
+    <nav class="navbar" id="navbar">
+      <div class="container nav-inner">
+        <a class="brand" href="#home" aria-label="Kivaago home">
+          <span class="brand-mark">K</span>
+          <span class="brand-copy">
+            <strong>Kivaago</strong>
+            <small>Tours & Travel</small>
+          </span>
+        </a>
+
+        <button class="icon-btn nav-toggle" id="navToggle" aria-label="Toggle menu">☰</button>
+
+        <div class="nav-links">
+          <a href="#trips">Trips</a>
+          <a href="#offers">Offers</a>
+          <a href="#reviews">Reviews</a>
+          <a href="#blogs">Blogs</a>
+          <a href="#contact">Contact</a>
+        </div>
+
+        <div class="nav-actions">
+          <a class="btn btn-secondary" href="#trips">Explore Trips</a>
+          <button class="btn btn-outline open-booking" type="button">Book Now</button>
+        </div>
+      </div>
+    </nav>
+
+    <section class="hero" id="home">
+      <div class="hero-carousel" id="heroCarousel">
+        <article class="hero-slide active">
+          <img
+            src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=80"
+            alt="Luxury beach destination"
+            loading="eager"
+          />
+        </article>
+        <article class="hero-slide">
+          <img
+            src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1600&q=80"
+            alt="Travelers on scenic mountain adventure"
+            loading="lazy"
+          />
+        </article>
+        <article class="hero-slide">
+          <img
+            src="https://images.unsplash.com/photo-1499856871958-5b9627545d1a?auto=format&fit=crop&w=1600&q=80"
+            alt="Beautiful European coastline"
+            loading="lazy"
+          />
+        </article>
+
+        <div class="container hero-content">
+          <div class="hero-copy reveal">
+            <span class="eyebrow">Premium Group Trips</span>
+            <h1>Explore the World with Kivaago</h1>
+            <p>Premium Group Trips &amp; Unforgettable Experiences</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#trips">Explore Trips</a>
+              <button class="btn btn-secondary open-booking" type="button">Book Now</button>
+            </div>
+          </div>
+
+          <div class="hero-search reveal">
+            <div class="field">
+              <span>Destination</span>
+              <input type="text" placeholder="Japan, Bali, Europe" />
+            </div>
+            <div class="field">
+              <span>Travel Date</span>
+              <input type="date" />
+            </div>
+            <div class="field">
+              <span>Budget</span>
+              <select>
+                <option>Choose budget</option>
+                <option>Under Rs. 1 Lakh</option>
+                <option>Rs. 1 - 2.5 Lakh</option>
+                <option>Rs. 2.5 Lakh+</option>
+              </select>
+            </div>
+            <button class="btn btn-primary" type="button">Find Trips</button>
+          </div>
+        </div>
+
+        <div class="hero-controls">
+          <button class="carousel-arrow" id="heroPrev" aria-label="Previous slide">&#8592;</button>
+          <div class="hero-dots" id="heroDots"></div>
+          <button class="carousel-arrow" id="heroNext" aria-label="Next slide">&#8594;</button>
+        </div>
+      </div>
+    </section>
+
+    <main>
+      <section id="trips">
+        <div class="container">
+          <div class="section-head reveal">
+            <div>
+              <span class="eyebrow" style="background: rgba(31,77,200,0.08); color: var(--blue-800); border-color: rgba(31,77,200,0.12);">Handpicked Destinations</span>
+              <h2>Upcoming Group Trips</h2>
+              <p>Modern rounded trip cards with direct booking flow and mobile-first browsing.</p>
+            </div>
+            <div class="hero-controls" style="position: static; transform: none; width: auto;">
+              <button class="carousel-arrow" id="tripPrev" style="background:#fff; color:var(--blue-900); border:1px solid var(--line);" aria-label="Previous trips">&#8592;</button>
+              <button class="carousel-arrow" id="tripNext" style="background:#fff; color:var(--blue-900); border:1px solid var(--line);" aria-label="Next trips">&#8594;</button>
+            </div>
+          </div>
+
+          <div class="carousel-shell reveal">
+            <div class="carousel-viewport" id="tripViewport">
+              <div class="trip-track" id="tripTrack">
+            <article class="trip-card">
+              <div class="trip-image">
+                <span class="badge badge-limited">Limited Seats</span>
+                <img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=900&q=80" alt="Japan cherry blossom trip" loading="lazy" />
+              </div>
+              <div class="trip-body">
+                <h3>Japan Sakura Trails</h3>
+                <div class="trip-meta">
+                  <span>8D / 7N</span>
+                      <strong>Rs. 1,99,900</strong>
+                    </div>
+                    <div class="trip-actions">
+                      <button class="btn btn-secondary open-booking" type="button">View Details</button>
+                      <button class="btn btn-primary open-booking" type="button">Book Now</button>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="trip-card">
+                  <div class="trip-image">
+                    <span class="badge badge-sold">Sold Out</span>
+                    <img src="https://images.unsplash.com/photo-1573843981267-be1999ff37cd?auto=format&fit=crop&w=900&q=80" alt="Maldives water villa trip" loading="lazy" />
+                  </div>
+                  <div class="trip-body">
+                    <h3>Maldives Glow Escape</h3>
+                    <div class="trip-meta">
+                      <span>5D / 4N</span>
+                      <strong>Rs. 79,900</strong>
+                    </div>
+                    <div class="trip-actions">
+                      <button class="btn btn-secondary open-booking" type="button">View Details</button>
+                      <button class="btn btn-primary" type="button" disabled style="opacity:0.55; cursor:not-allowed;">Sold Out</button>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="trip-card">
+                  <div class="trip-image">
+                    <span class="badge badge-limited">Limited Seats</span>
+                    <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=900&q=80" alt="Europe mountain retreat" loading="lazy" />
+                  </div>
+                  <div class="trip-body">
+                    <h3>Grand Europe Escape</h3>
+                    <div class="trip-meta">
+                      <span>10D / 9N</span>
+                      <strong>Rs. 2,87,500</strong>
+                    </div>
+                    <div class="trip-actions">
+                      <button class="btn btn-secondary open-booking" type="button">View Details</button>
+                      <button class="btn btn-primary open-booking" type="button">Book Now</button>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="trip-card">
+                  <div class="trip-image">
+                    <span class="badge badge-limited">Limited Seats</span>
+                    <img src="https://images.unsplash.com/photo-1499856871958-5b9627545d1a?auto=format&fit=crop&w=900&q=80" alt="Santorini holiday trip" loading="lazy" />
+                  </div>
+                  <div class="trip-body">
+                    <h3>Santorini Sunset Club</h3>
+                    <div class="trip-meta">
+                      <span>6D / 5N</span>
+                      <strong>Rs. 1,58,000</strong>
+                    </div>
+                    <div class="trip-actions">
+                      <button class="btn btn-secondary open-booking" type="button">View Details</button>
+                      <button class="btn btn-primary open-booking" type="button">Book Now</button>
+                    </div>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="container">
+          <div class="media-card reveal">
+            <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1500&q=80" alt="Travel preview film" loading="lazy" />
+            <div class="video-copy">
+              <button class="play-btn" type="button" aria-label="Play travel video">&#9658;</button>
+              <h2>See What Your Trip Looks Like</h2>
+              <p>A cinematic preview of premium group experiences, beautiful stays, and unforgettable moments.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="offers">
+        <div class="container">
+          <div class="offer-card reveal">
+            <div class="offer-bar">
+              <div class="offer-copy">
+                <span class="eyebrow">Limited Offer</span>
+                <h2>Flat 20% Off Selected Summer Departures</h2>
+                <p>Reserve early and get premium pricing before seats disappear.</p>
+              </div>
+              <div class="countdown" aria-live="polite">
+                <div class="countdown-box"><strong id="days">00</strong><span>Days</span></div>
+                <div class="countdown-box"><strong id="hours">00</strong><span>Hours</span></div>
+                <div class="countdown-box"><strong id="minutes">00</strong><span>Minutes</span></div>
+                <div class="countdown-box"><strong id="seconds">00</strong><span>Seconds</span></div>
+              </div>
+            </div>
+            <div style="margin-top:1rem;">
+              <button class="btn btn-secondary open-booking" type="button">Grab Offer</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="container">
+          <div class="section-head reveal">
+            <div>
+              <span class="eyebrow" style="background: rgba(31,77,200,0.08); color: var(--blue-800); border-color: rgba(31,77,200,0.12);">Testimonials</span>
+              <h2>Travelers Love Kivaago</h2>
+            </div>
+            <div class="hero-controls" style="position: static; transform: none; width: auto;">
+              <button class="carousel-arrow" id="testimonialPrev" style="background:#fff; color:var(--blue-900); border:1px solid var(--line);" aria-label="Previous testimonials">&#8592;</button>
+              <button class="carousel-arrow" id="testimonialNext" style="background:#fff; color:var(--blue-900); border:1px solid var(--line);" aria-label="Next testimonials">&#8594;</button>
+            </div>
+          </div>
+
+          <div class="testimonial-shell reveal">
+            <div class="carousel-viewport" id="testimonialViewport">
+              <div class="testimonial-track" id="testimonialTrack">
+                <article class="testimonial-card">
+                  <div class="testimonial-head">
+                    <img class="avatar" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&q=80" alt="Priya" loading="lazy" />
+                    <div>
+                      <strong>Priya Nair</strong>
+                      <div class="stars">★★★★★</div>
+                    </div>
+                  </div>
+                  <p>Seamless planning, great stays, and a very premium travel experience from start to finish.</p>
+                </article>
+
+                <article class="testimonial-card">
+                  <div class="testimonial-head">
+                    <img class="avatar" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80" alt="Arjun" loading="lazy" />
+                    <div>
+                      <strong>Arjun Mehta</strong>
+                      <div class="stars">★★★★★</div>
+                    </div>
+                  </div>
+                  <p>Our group trip was beautifully paced, well managed, and felt far better than a standard tour package.</p>
+                </article>
+
+                <article class="testimonial-card">
+                  <div class="testimonial-head">
+                    <img class="avatar" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=200&q=80" alt="Sofia" loading="lazy" />
+                    <div>
+                      <strong>Sofia Raman</strong>
+                      <div class="stars">★★★★★</div>
+                    </div>
+                  </div>
+                  <p>Kivaago delivered exactly what we wanted: premium hotels, smooth booking, and a great support team.</p>
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="reviews">
+        <div class="container">
+          <div class="section-head reveal">
+            <div>
+              <span class="eyebrow" style="background: rgba(31,77,200,0.08); color: var(--blue-800); border-color: rgba(31,77,200,0.12);">Google Reviews</span>
+              <h2>Trusted by Real Travelers</h2>
+            </div>
+            <div class="hero-controls" style="position: static; transform: none; width: auto;">
+              <button class="carousel-arrow" id="reviewPrev" style="background:#fff; color:var(--blue-900); border:1px solid var(--line);" aria-label="Previous reviews">&#8592;</button>
+              <button class="carousel-arrow" id="reviewNext" style="background:#fff; color:var(--blue-900); border:1px solid var(--line);" aria-label="Next reviews">&#8594;</button>
+            </div>
+          </div>
+
+          <div class="carousel-shell reveal">
+            <div class="carousel-viewport" id="reviewViewport">
+              <div class="reviews-track" id="reviewTrack">
+                <article class="review-card">
+                  <div class="review-head">
+                    <img class="avatar" src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=120&q=80" alt="Anita" loading="lazy" />
+                    <div>
+                      <strong>Anita George</strong>
+                      <span>Local Guide</span>
+                    </div>
+                  </div>
+                  <div class="stars">★★★★★</div>
+                  <p>Fast response, smooth trip planning, and excellent destination recommendations.</p>
+                </article>
+
+                <article class="review-card">
+                  <div class="review-head">
+                    <img class="avatar" src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=120&q=80" alt="Rohan" loading="lazy" />
+                    <div>
+                      <strong>Rohan Sethi</strong>
+                      <span>6 reviews</span>
+                    </div>
+                  </div>
+                  <div class="stars">★★★★★</div>
+                  <p>The entire process felt premium and polished. I would happily book again.</p>
+                </article>
+
+                <article class="review-card">
+                  <div class="review-head">
+                    <img class="avatar" src="https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=120&q=80" alt="Maya" loading="lazy" />
+                    <div>
+                      <strong>Maya Kapoor</strong>
+                      <span>10 reviews</span>
+                    </div>
+                  </div>
+                  <div class="stars">★★★★★</div>
+                  <p>Very helpful team and an itinerary that felt curated instead of generic.</p>
+                </article>
+
+                <article class="review-card">
+                  <div class="review-head">
+                    <img class="avatar" src="https://images.unsplash.com/photo-1504593811423-6dd665756598?auto=format&fit=crop&w=120&q=80" alt="Kabir" loading="lazy" />
+                    <div>
+                      <strong>Kabir Khan</strong>
+                      <span>3 reviews</span>
+                    </div>
+                  </div>
+                  <div class="stars">★★★★★</div>
+                  <p>Great support during the trip and a booking experience that felt effortless.</p>
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="container">
+          <div class="section-head reveal">
+            <div>
+              <span class="eyebrow" style="background: rgba(31,77,200,0.08); color: var(--blue-800); border-color: rgba(31,77,200,0.12);">Travel Reels</span>
+              <h2>Short Videos That Inspire the Next Trip</h2>
+            </div>
+          </div>
+
+          <div class="reels-track reveal">
+            <article class="reel-card">
+              <img src="https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=700&q=80" alt="Beach reel" loading="lazy" />
+              <div class="reel-overlay"><span>Beach Escape</span><button type="button">&#9658;</button></div>
+            </article>
+            <article class="reel-card">
+              <img src="https://images.unsplash.com/photo-1527631746610-bca00a040d60?auto=format&fit=crop&w=700&q=80" alt="Mountain reel" loading="lazy" />
+              <div class="reel-overlay"><span>Mountain Club</span><button type="button">&#9658;</button></div>
+            </article>
+            <article class="reel-card">
+              <img src="https://images.unsplash.com/photo-1483683804023-6ccdb62f86ef?auto=format&fit=crop&w=700&q=80" alt="City reel" loading="lazy" />
+              <div class="reel-overlay"><span>City Nights</span><button type="button">&#9658;</button></div>
+            </article>
+            <article class="reel-card">
+              <img src="https://images.unsplash.com/photo-1530789253388-582c481c54b0?auto=format&fit=crop&w=700&q=80" alt="Adventure reel" loading="lazy" />
+              <div class="reel-overlay"><span>Adventure Edit</span><button type="button">&#9658;</button></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="blogs">
+        <div class="container">
+          <div class="section-head reveal">
+            <div>
+              <span class="eyebrow" style="background: rgba(31,77,200,0.08); color: var(--blue-800); border-color: rgba(31,77,200,0.12);">Travel Journal</span>
+              <h2>Fresh Inspiration for Better Trips</h2>
+            </div>
+          </div>
+
+          <div class="blog-grid reveal">
+            <article class="blog-card">
+              <img src="https://images.unsplash.com/photo-1506929562872-bb421503ef21?auto=format&fit=crop&w=900&q=80" alt="Island guide" loading="lazy" />
+              <div class="blog-copy">
+                <h3>How to Plan a Luxury Island Escape</h3>
+                <p>Simple planning ideas to create a more relaxed and premium travel experience.</p>
+                <a href="#contact">Read More</a>
+              </div>
+            </article>
+
+            <article class="blog-card">
+              <img src="https://images.unsplash.com/photo-1491553895911-0055eca6402d?auto=format&fit=crop&w=900&q=80" alt="Europe travel guide" loading="lazy" />
+              <div class="blog-copy">
+                <h3>Best Time to Book Europe Group Trips</h3>
+                <p>Learn when to reserve for better prices, stronger routes, and premium stays.</p>
+                <a href="#contact">Read More</a>
+              </div>
+            </article>
+
+            <article class="blog-card">
+              <img src="https://images.unsplash.com/photo-1493558103817-58b2924bce98?auto=format&fit=crop&w=900&q=80" alt="Japan travel article" loading="lazy" />
+              <div class="blog-copy">
+                <h3>Cherry Blossom Season Done Right</h3>
+                <p>See Japan with more comfort, better pacing, and thoughtful planning.</p>
+                <a href="#contact">Read More</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact">
+        <div class="container">
+          <div class="contact-grid reveal">
+            <article class="contact-card">
+              <span class="eyebrow" style="background: rgba(31,77,200,0.08); color: var(--blue-800); border-color: rgba(31,77,200,0.12);">Talk to an Expert</span>
+              <div class="contact-copy">
+                <h2>Need Help Picking the Perfect Trip?</h2>
+                <p>Our travel experts can guide you through destinations, budgets, group departures, and the fastest booking options.</p>
+              </div>
+              <div class="contact-actions">
+                <button class="btn btn-primary open-booking" type="button">Request Callback</button>
+                <a class="btn btn-secondary" href="https://wa.me/910000000000?text=Hi%2C%20I%20want%20to%20book%20a%20trip" target="_blank" rel="noreferrer">Chat on WhatsApp</a>
+              </div>
+            </article>
+
+            <form class="contact-form">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="name">Name</label>
+                  <input id="name" type="text" placeholder="Enter your name" />
+                </div>
+                <div class="form-group">
+                  <label for="phone">Phone Number</label>
+                  <input id="phone" type="tel" placeholder="+91 98765 43210" />
+                </div>
+                <div class="form-group">
+                  <label for="email">Email</label>
+                  <input id="email" type="email" placeholder="you@example.com" />
+                </div>
+                <div class="form-group">
+                  <label for="destinationSelect">Destination</label>
+                  <select id="destinationSelect">
+                    <option>Select destination</option>
+                    <option>Japan</option>
+                    <option>Maldives</option>
+                    <option>Europe</option>
+                    <option>Bali</option>
+                    <option>Switzerland</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="travelDate">Travel Date</label>
+                  <input id="travelDate" type="date" />
+                </div>
+                <div class="form-group">
+                  <label for="message">Message</label>
+                  <input id="message" type="text" placeholder="Trip style, group size, budget" />
+                </div>
+              </div>
+              <div class="contact-actions" style="margin-top:0;">
+                <button class="btn btn-primary" type="button">Send Inquiry</button>
+                <a class="btn btn-secondary" href="https://wa.me/910000000000?text=Hi%2C%20I%20want%20to%20book%20a%20trip" target="_blank" rel="noreferrer">WhatsApp Expert</a>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-column">
+            <div class="brand">
+              <span class="brand-mark">K</span>
+              <span class="brand-copy">
+                <strong>Kivaago</strong>
+                <small>Tours & Travel</small>
+              </span>
+            </div>
+            <p class="footer-copy">Premium group trips and curated journeys designed for memorable travel and better conversion.</p>
+          </div>
+
+          <div class="footer-column">
+            <strong>Quick Links</strong>
+            <a href="#trips">Upcoming Trips</a>
+            <a href="#offers">Offers</a>
+            <a href="#reviews">Reviews</a>
+            <a href="#contact">Contact</a>
+          </div>
+
+          <div class="footer-column">
+            <strong>Contact</strong>
+            <a href="tel:+910000000000">+91 00000 00000</a>
+            <a href="mailto:hello@kivaago.com">hello@kivaago.com</a>
+            <a href="https://wa.me/910000000000?text=Hi%2C%20I%20want%20to%20book%20a%20trip" target="_blank" rel="noreferrer">WhatsApp</a>
+            <a href="#home">Instagram</a>
+          </div>
+
+          <div class="footer-column">
+            <strong>Newsletter</strong>
+            <p>Get early access to launches, premium deals, and limited seat departures.</p>
+            <div class="newsletter">
+              <input type="email" placeholder="Your email address" />
+              <button class="btn btn-primary" type="button">Subscribe</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>© 2026 Kivaago. All rights reserved.</span>
+          <span>Designed for premium travel conversions.</span>
+        </div>
+      </div>
+    </footer>
+
+    <a
+      class="floating-whatsapp"
+      href="https://wa.me/910000000000?text=Hi%2C%20I%20want%20to%20book%20a%20trip"
+      target="_blank"
+      rel="noreferrer"
+      aria-label="Chat with Travel Expert on WhatsApp"
+    >
+      <span class="wa-icon">✆</span>
+      <span>Chat with Travel Expert</span>
+    </a>
+
+    <div class="modal" id="bookingModal" aria-hidden="true">
+      <div class="modal-backdrop" data-close-modal="true"></div>
+      <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <button class="modal-close" type="button" aria-label="Close form" data-close-modal="true">&times;</button>
+        <span class="eyebrow" style="background: rgba(31,77,200,0.08); color: var(--blue-800); border-color: rgba(31,77,200,0.12);">Book Now</span>
+        <h2 id="modalTitle">Request a Callback</h2>
+        <p>Fill in your details and our travel expert will contact you shortly.</p>
+
+        <form class="modal-form">
+          <div class="form-group">
+            <label for="modalName">Name</label>
+            <input id="modalName" type="text" placeholder="Your full name" />
+          </div>
+          <div class="form-group">
+            <label for="modalPhone">Phone Number</label>
+            <input id="modalPhone" type="tel" placeholder="+91 98765 43210" />
+          </div>
+          <div class="form-group">
+            <label for="modalEmail">Email</label>
+            <input id="modalEmail" type="email" placeholder="you@example.com" />
+          </div>
+          <div class="form-group">
+            <label for="modalDestination">Destination</label>
+            <select id="modalDestination">
+              <option>Select destination</option>
+              <option>Japan</option>
+              <option>Maldives</option>
+              <option>Europe</option>
+              <option>Bali</option>
+              <option>Switzerland</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="modalDate">Travel Date</label>
+            <input id="modalDate" type="date" />
+          </div>
+          <div class="modal-actions">
+            <button class="btn btn-primary" type="button">Request Callback</button>
+            <a class="btn btn-secondary" href="https://wa.me/910000000000?text=Hi%2C%20I%20want%20to%20book%20a%20trip" target="_blank" rel="noreferrer">WhatsApp Instead</a>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script>
+      const navbar = document.getElementById("navbar");
+      const navToggle = document.getElementById("navToggle");
+      const heroSlides = Array.from(document.querySelectorAll(".hero-slide"));
+      const heroDotsContainer = document.getElementById("heroDots");
+      const heroPrev = document.getElementById("heroPrev");
+      const heroNext = document.getElementById("heroNext");
+      const bookingModal = document.getElementById("bookingModal");
+      const bookingTriggers = document.querySelectorAll(".open-booking");
+      const closeTriggers = document.querySelectorAll("[data-close-modal]");
+      const revealItems = document.querySelectorAll(".reveal");
+      let heroIndex = 0;
+      let heroTimer;
+      const carouselStates = {};
+
+      function buildHeroDots() {
+        heroSlides.forEach((_, index) => {
+          const dot = document.createElement("button");
+          dot.className = "hero-dot";
+          dot.type = "button";
+          dot.setAttribute("aria-label", "Go to slide " + (index + 1));
+          dot.addEventListener("click", () => setHeroSlide(index));
+          heroDotsContainer.appendChild(dot);
+        });
+      }
+
+      function setHeroSlide(index) {
+        heroIndex = (index + heroSlides.length) % heroSlides.length;
+        const dots = heroDotsContainer.querySelectorAll(".hero-dot");
+
+        heroSlides.forEach((slide, slideIndex) => {
+          slide.classList.toggle("active", slideIndex === heroIndex);
+        });
+
+        dots.forEach((dot, dotIndex) => {
+          dot.classList.toggle("active", dotIndex === heroIndex);
+        });
+      }
+
+      function startHeroAutoPlay() {
+        clearInterval(heroTimer);
+        heroTimer = setInterval(() => {
+          setHeroSlide(heroIndex + 1);
+        }, 4500);
+      }
+
+      function initHeroCarousel() {
+        buildHeroDots();
+        setHeroSlide(0);
+        startHeroAutoPlay();
+
+        heroPrev.addEventListener("click", () => {
+          setHeroSlide(heroIndex - 1);
+          startHeroAutoPlay();
+        });
+
+        heroNext.addEventListener("click", () => {
+          setHeroSlide(heroIndex + 1);
+          startHeroAutoPlay();
+        });
+      }
+
+      function initNavbar() {
+        navToggle.addEventListener("click", () => {
+          navbar.classList.toggle("open");
+        });
+      }
+
+      function openModal() {
+        bookingModal.classList.add("open");
+        bookingModal.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeModal() {
+        bookingModal.classList.remove("open");
+        bookingModal.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+      }
+
+      function initModal() {
+        bookingTriggers.forEach((trigger) => {
+          trigger.addEventListener("click", openModal);
+        });
+
+        closeTriggers.forEach((trigger) => {
+          trigger.addEventListener("click", closeModal);
+        });
+
+        window.addEventListener("keydown", (event) => {
+          if (event.key === "Escape") {
+            closeModal();
+          }
+        });
+      }
+
+      function initReveal() {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.15 }
+        );
+
+        revealItems.forEach((item) => observer.observe(item));
+      }
+
+      function initCountdown() {
+        const target = new Date("2026-05-20T00:00:00");
+        const days = document.getElementById("days");
+        const hours = document.getElementById("hours");
+        const minutes = document.getElementById("minutes");
+        const seconds = document.getElementById("seconds");
+
+        const tick = () => {
+          const diff = target.getTime() - Date.now();
+          if (diff <= 0) {
+            days.textContent = "00";
+            hours.textContent = "00";
+            minutes.textContent = "00";
+            seconds.textContent = "00";
+            return;
+          }
+
+          days.textContent = String(Math.floor(diff / 86400000)).padStart(2, "0");
+          hours.textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, "0");
+          minutes.textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, "0");
+          seconds.textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, "0");
+        };
+
+        tick();
+        setInterval(tick, 1000);
+      }
+
+      function perViewFor(type) {
+        if (window.innerWidth <= 640) return 1;
+        if (window.innerWidth <= 1080) return 2;
+        if (type === "trip") return 4;
+        return 3;
+      }
+
+      function updateCarousel(type) {
+        const state = carouselStates[type];
+        if (!state || !state.track.firstElementChild) return;
+
+        const perView = perViewFor(type);
+        const total = state.track.children.length;
+        const maxIndex = Math.max(0, total - perView);
+        state.index = Math.min(state.index, maxIndex);
+
+        const gap = 16;
+        const step = state.track.firstElementChild.getBoundingClientRect().width + gap;
+        state.track.style.transform = `translateX(-${state.index * step}px)`;
+        state.prev.disabled = state.index === 0;
+        state.next.disabled = state.index >= maxIndex;
+        state.prev.style.opacity = state.index === 0 ? "0.5" : "1";
+        state.next.style.opacity = state.index >= maxIndex ? "0.5" : "1";
+      }
+
+      function moveCarousel(type, direction) {
+        const state = carouselStates[type];
+        if (!state) return;
+
+        const perView = perViewFor(type);
+        const total = state.track.children.length;
+        const maxIndex = Math.max(0, total - perView);
+        state.index = Math.max(0, Math.min(state.index + direction, maxIndex));
+        updateCarousel(type);
+      }
+
+      function enableSwipe(type) {
+        const state = carouselStates[type];
+        if (!state) return;
+
+        let startX = 0;
+        let endX = 0;
+
+        state.viewport.addEventListener("touchstart", (event) => {
+          startX = event.changedTouches[0].clientX;
+        }, { passive: true });
+
+        state.viewport.addEventListener("touchend", (event) => {
+          endX = event.changedTouches[0].clientX;
+          const delta = endX - startX;
+          if (Math.abs(delta) < 40) return;
+          moveCarousel(type, delta < 0 ? 1 : -1);
+        }, { passive: true });
+      }
+
+      function initContentCarousels() {
+        carouselStates.trip = {
+          track: document.getElementById("tripTrack"),
+          viewport: document.getElementById("tripViewport"),
+          prev: document.getElementById("tripPrev"),
+          next: document.getElementById("tripNext"),
+          index: 0,
+        };
+
+        carouselStates.testimonial = {
+          track: document.getElementById("testimonialTrack"),
+          viewport: document.getElementById("testimonialViewport"),
+          prev: document.getElementById("testimonialPrev"),
+          next: document.getElementById("testimonialNext"),
+          index: 0,
+        };
+
+        carouselStates.review = {
+          track: document.getElementById("reviewTrack"),
+          viewport: document.getElementById("reviewViewport"),
+          prev: document.getElementById("reviewPrev"),
+          next: document.getElementById("reviewNext"),
+          index: 0,
+        };
+
+        Object.entries(carouselStates).forEach(([type, state]) => {
+          state.prev.addEventListener("click", () => moveCarousel(type, -1));
+          state.next.addEventListener("click", () => moveCarousel(type, 1));
+          enableSwipe(type);
+          updateCarousel(type);
+        });
+
+        setInterval(() => {
+          const state = carouselStates.testimonial;
+          if (!state) return;
+          const perView = perViewFor("testimonial");
+          const maxIndex = Math.max(0, state.track.children.length - perView);
+          state.index = state.index >= maxIndex ? 0 : state.index + 1;
+          updateCarousel("testimonial");
+        }, 3200);
+
+        setInterval(() => {
+          const state = carouselStates.review;
+          if (!state) return;
+          const perView = perViewFor("review");
+          const maxIndex = Math.max(0, state.track.children.length - perView);
+          state.index = state.index >= maxIndex ? 0 : state.index + 1;
+          updateCarousel("review");
+        }, 3600);
+
+        window.addEventListener("resize", () => {
+          Object.keys(carouselStates).forEach(updateCarousel);
+        });
+      }
+
+      initHeroCarousel();
+      initNavbar();
+      initModal();
+      initReveal();
+      initCountdown();
+      initContentCarousels();
+    </script>
+  </body>
+</html>
